@@ -27,10 +27,22 @@ public class GameManager : MonoBehaviour
     private GameObject pauseMenu;
     private float timeLeft;
 
+    // The order menu shown top left. Each one is checked off when delivered to the right spot.
+    private readonly FoodType[] orders = { FoodType.Burger, FoodType.Donut, FoodType.Milk };
+    private readonly string[] orderLabels =
+    {
+        "Deliver the burger to the table with two people",
+        "Deliver the donut to the person at the counter",
+        "Deliver the milk to the table with one person"
+    };
+    private bool[] orderDone;
+    private TextMeshProUGUI[] orderTexts;
+
     void Start()
     {
         currentAttempts = startingAttempts;
         timeLeft = timeLimit;
+        orderDone = new bool[orders.Length];
 
         Time.timeScale = 1f;
 
@@ -85,6 +97,41 @@ public class GameManager : MonoBehaviour
         if (currentScore >= targetScore)
         {
             WinGame();
+        }
+    }
+
+    // Called when food is placed in the right spot
+    public void DeliverOrder(FoodType type)
+    {
+        if (!isPlaying)
+            return;
+
+        int i = System.Array.IndexOf(orders, type);
+        if (i >= 0)
+        {
+            orderDone[i] = true;
+            RefreshOrders();
+        }
+
+        AddScore();
+    }
+
+    void RefreshOrders()
+    {
+        for (int i = 0; i < orders.Length; i++)
+        {
+            if (orderDone[i])
+            {
+                orderTexts[i].text = "[X] " + orderLabels[i];
+                orderTexts[i].color = new Color(0.45f, 1f, 0.5f);
+                orderTexts[i].fontStyle = FontStyles.Strikethrough;
+            }
+            else
+            {
+                orderTexts[i].text = "[  ] " + orderLabels[i];
+                orderTexts[i].color = Color.white;
+                orderTexts[i].fontStyle = FontStyles.Normal;
+            }
         }
     }
 
@@ -197,10 +244,24 @@ public class GameManager : MonoBehaviour
             topCenter, topCenter, new Vector2(0, -30), new Vector2(500, 80),
             FontStyles.Bold, TextAlignmentOptions.Top, true);
 
-        MakeText(canvas.transform, "ObjectiveText",
-            "Deliver " + targetScore + " objects and avoid the hazards!", 34,
+        // Order menu
+        MakeText(canvas.transform, "OrdersHeader", "ORDERS", 38,
             new Color(1f, 0.92f, 0.5f),
-            topLeft, topLeft, new Vector2(40, -155), new Vector2(1200, 50),
+            topLeft, topLeft, new Vector2(40, -155), new Vector2(900, 50),
+            FontStyles.Bold, TextAlignmentOptions.TopLeft, true);
+
+        orderTexts = new TextMeshProUGUI[orders.Length];
+        for (int i = 0; i < orders.Length; i++)
+        {
+            orderTexts[i] = MakeText(canvas.transform, "Order" + i, "", 32, Color.white,
+                topLeft, topLeft, new Vector2(40, -205 - i * 45), new Vector2(1300, 45),
+                FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
+        }
+        RefreshOrders();
+
+        MakeText(canvas.transform, "HazardHint", "Avoid the hazards!", 30,
+            new Color(1f, 0.45f, 0.4f),
+            topLeft, topLeft, new Vector2(40, -205 - orders.Length * 45 - 10), new Vector2(900, 45),
             FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
     }
 

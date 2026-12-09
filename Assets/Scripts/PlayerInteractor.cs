@@ -78,15 +78,17 @@ public class PlayerInteractor : MonoBehaviour
         if (held == null)
             target = FindTarget();
         else
-            snap = TableSnapPoint.FindNearestFree(playerCamera.transform.position, snapRange);
+            snap = TableSnapPoint.FindNearestFree(playerCamera.transform.position, snapRange, held.Type);
 
         // Prompt + crosshair color
         string prompt = "";
         if (target != null) prompt = "Press E to pick up";
         else if (snap != null) prompt = "Press E to deliver";
+        else if (held != null && held.Type != FoodType.None)
+            prompt = "Take the " + held.Type.ToString().ToLower() + " to " + FoodTypeInfo.Destination(held.Type);
 
         promptText.text = prompt;
-        crosshair.color = prompt != "" ? new Color(0.4f, 1f, 0.4f) : Color.white;
+        crosshair.color = (target != null || snap != null) ? new Color(0.4f, 1f, 0.4f) : Color.white;
 
         if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame) return;
 
@@ -106,11 +108,13 @@ public class PlayerInteractor : MonoBehaviour
         {
             if (snap != null)
             {
+                FoodType type = held.Type;
+
                 held.SnapTo(snap);   // locks it on the table
                 held = null;
 
                 if (gameManager != null)
-                    gameManager.AddScore();   // placing it on the table is the delivery
+                    gameManager.DeliverOrder(type);   // placing it in the right spot is the delivery
             }
             else
             {
