@@ -84,8 +84,6 @@ public class PlayerInteractor : MonoBehaviour
         string prompt = "";
         if (target != null) prompt = "Press E to pick up";
         else if (snap != null) prompt = "Press E to deliver";
-        else if (held != null && held.Type != FoodType.None)
-            prompt = "Take the " + held.Type.ToString().ToLower() + " to " + FoodTypeInfo.Destination(held.Type);
 
         promptText.text = prompt;
         crosshair.color = (target != null || snap != null) ? new Color(0.4f, 1f, 0.4f) : Color.white;

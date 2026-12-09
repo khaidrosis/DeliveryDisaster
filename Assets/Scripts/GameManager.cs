@@ -29,12 +29,7 @@ public class GameManager : MonoBehaviour
 
     // The order menu shown top left. Each one is checked off when delivered to the right spot.
     private readonly FoodType[] orders = { FoodType.Burger, FoodType.Donut, FoodType.Milk };
-    private readonly string[] orderLabels =
-    {
-        "Deliver the burger to the table with two people",
-        "Deliver the donut to the person at the counter",
-        "Deliver the milk to the table with one person"
-    };
+    private string[] orderLabels;
     private bool[] orderDone;
     private TextMeshProUGUI[] orderTexts;
 
@@ -43,6 +38,11 @@ public class GameManager : MonoBehaviour
         currentAttempts = startingAttempts;
         timeLeft = timeLimit;
         orderDone = new bool[orders.Length];
+
+        // e.g. "Deliver the burger to the table with one person"
+        orderLabels = new string[orders.Length];
+        for (int i = 0; i < orders.Length; i++)
+            orderLabels[i] = "Deliver the " + orders[i].ToString().ToLower() + " to " + FoodTypeInfo.Destination(orders[i]);
 
         Time.timeScale = 1f;
 

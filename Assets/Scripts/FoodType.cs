@@ -28,9 +28,9 @@ public static class FoodTypeInfo
     {
         switch (type)
         {
-            case FoodType.Burger: return "the table with two people";
-            case FoodType.Donut: return "the person at the counter";
-            case FoodType.Milk: return "the table with one person";
+            case FoodType.Burger: return "the table with one person";
+            case FoodType.Donut: return "the table with two people";
+            case FoodType.Milk: return "the table with three people";
             default: return "";
         }
     }

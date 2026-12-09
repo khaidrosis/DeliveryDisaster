@@ -11,6 +11,10 @@ public class DeliveryObject : MonoBehaviour
     // Optional. If empty, the item resets to where it started.
     public Transform resetPoint;
 
+    [Tooltip("Leave as None to work it out from the object's name (burger / donut / milk).")]
+    public FoodType foodType = FoodType.None;
+    public FoodType Type => foodType;
+
     private Rigidbody rb;
     private Collider[] cols;
     private RigidbodyInterpolation startInterpolation;
@@ -49,6 +53,12 @@ public class DeliveryObject : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        if (foodType == FoodType.None)
+            foodType = FoodTypeInfo.FromName(name);
+        if (foodType == FoodType.None)
+            Debug.LogWarning("DeliveryObject: can't tell what " + name + " is. Name it burger/donut/milk or set Food Type.");
+
         cols = GetComponentsInChildren<Collider>();
         startInterpolation = rb.interpolation;
         startPos = transform.position;
