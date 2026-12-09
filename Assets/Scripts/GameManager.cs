@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
-// all UI cause I hate canvas
+// All UI (top-left HUD, pause menu, win/lose screen) is built in code,
+// so this works with no Canvas in the scene.
 public class GameManager : MonoBehaviour
 {
     public int targetScore = 3;
@@ -16,11 +18,13 @@ public class GameManager : MonoBehaviour
     private int currentAttempts;
 
     public bool isPlaying = true;
+    public bool isPaused = false;
 
     private Canvas canvas;
     private TextMeshProUGUI deliveriesText;
     private TextMeshProUGUI attemptsText;
     private TextMeshProUGUI timerText;
+    private GameObject pauseMenu;
     private float timeLeft;
 
     void Start()
@@ -28,14 +32,24 @@ public class GameManager : MonoBehaviour
         currentAttempts = startingAttempts;
         timeLeft = timeLimit;
 
+        Time.timeScale = 1f;
+
         BuildCanvas();
         BuildHUD();
+        BuildPauseMenu();
         UpdateUI();
     }
 
     void Update()
     {
-        if (!isPlaying) return;
+        // Escape opens/closes the pause menu (not once the game is over)
+        if (isPlaying && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (isPaused) ResumeGame();
+            else PauseGame();
+        }
+
+        if (!isPlaying || isPaused) return;
 
         timeLeft -= Time.deltaTime;
 
@@ -116,9 +130,34 @@ public class GameManager : MonoBehaviour
         BuildEndScreen(title, titleColor);
     }
 
+    // ---------- Pause ----------
+
+    public void PauseGame()
+    {
+        if (!isPlaying) return;
+
+        isPaused = true;
+        Time.timeScale = 0f;
+        pauseMenu.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    public void ResumeGame()
+    {
+        isPaused = false;
+        Time.timeScale = 1f;
+        pauseMenu.SetActive(false);
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
     // Reloads the scene, which resets everything
     public void RestartGame()
     {
+        Time.timeScale = 1f;   // must be reset or the reloaded game starts frozen
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -144,6 +183,7 @@ public class GameManager : MonoBehaviour
     void BuildHUD()
     {
         Vector2 topLeft = new Vector2(0f, 1f);
+        Vector2 topCenter = new Vector2(0.5f, 1f);
 
         deliveriesText = MakeText(canvas.transform, "DeliveriesText", "", 52, Color.white,
             topLeft, topLeft, new Vector2(40, -30), new Vector2(900, 70),
@@ -153,8 +193,6 @@ public class GameManager : MonoBehaviour
             topLeft, topLeft, new Vector2(40, -100), new Vector2(900, 55),
             FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
 
-        // Timer, top center
-        Vector2 topCenter = new Vector2(0.5f, 1f);
         timerText = MakeText(canvas.transform, "TimerText", "", 64, Color.white,
             topCenter, topCenter, new Vector2(0, -30), new Vector2(500, 80),
             FontStyles.Bold, TextAlignmentOptions.Top, true);
@@ -164,6 +202,29 @@ public class GameManager : MonoBehaviour
             new Color(1f, 0.92f, 0.5f),
             topLeft, topLeft, new Vector2(40, -155), new Vector2(1200, 50),
             FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
+    }
+
+    void BuildPauseMenu()
+    {
+        Vector2 center = new Vector2(0.5f, 0.5f);
+
+        pauseMenu = new GameObject("PauseMenu", typeof(RectTransform));
+        pauseMenu.transform.SetParent(canvas.transform, false);
+        Stretch(pauseMenu.GetComponent<RectTransform>());
+
+        GameObject dim = new GameObject("Dim", typeof(RectTransform), typeof(Image));
+        dim.transform.SetParent(pauseMenu.transform, false);
+        Stretch(dim.GetComponent<RectTransform>());
+        dim.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.7f);
+
+        MakeText(pauseMenu.transform, "Title", "PAUSED", 120, Color.white,
+            center, center, new Vector2(0, 170), new Vector2(1400, 160),
+            FontStyles.Bold, TextAlignmentOptions.Center);
+
+        MakeButton(pauseMenu.transform, "ContinueButton", "Continue", new Vector2(0, 10), ResumeGame);
+        MakeButton(pauseMenu.transform, "RestartButton", "Restart", new Vector2(0, -140), RestartGame);
+
+        pauseMenu.SetActive(false);
     }
 
     void BuildEndScreen(string title, Color titleColor)
@@ -185,14 +246,20 @@ public class GameManager : MonoBehaviour
             center, center, new Vector2(0, 30), new Vector2(1000, 80),
             FontStyles.Normal, TextAlignmentOptions.Center);
 
-        // Try Again button
-        GameObject btnObj = new GameObject("TryAgainButton", typeof(RectTransform), typeof(Image), typeof(Button));
-        btnObj.transform.SetParent(canvas.transform, false);
+        MakeButton(canvas.transform, "TryAgainButton", "Try Again", new Vector2(0, -130), RestartGame);
+    }
+
+    void MakeButton(Transform parent, string objName, string label, Vector2 pos, UnityEngine.Events.UnityAction onClick)
+    {
+        Vector2 center = new Vector2(0.5f, 0.5f);
+
+        GameObject btnObj = new GameObject(objName, typeof(RectTransform), typeof(Image), typeof(Button));
+        btnObj.transform.SetParent(parent, false);
 
         RectTransform btnRect = btnObj.GetComponent<RectTransform>();
         btnRect.anchorMin = btnRect.anchorMax = center;
         btnRect.pivot = center;
-        btnRect.anchoredPosition = new Vector2(0, -130);
+        btnRect.anchoredPosition = pos;
         btnRect.sizeDelta = new Vector2(440, 120);
 
         Image btnImage = btnObj.GetComponent<Image>();
@@ -208,12 +275,12 @@ public class GameManager : MonoBehaviour
         colors.selectedColor = colors.normalColor;
         button.colors = colors;
 
-        button.onClick.AddListener(RestartGame);
+        button.onClick.AddListener(onClick);
 
-        TextMeshProUGUI label = MakeText(btnObj.transform, "Label", "Try Again", 56, Color.white,
+        TextMeshProUGUI text = MakeText(btnObj.transform, "Label", label, 56, Color.white,
             Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero,
             FontStyles.Bold, TextAlignmentOptions.Center);
-        Stretch(label.rectTransform);
+        Stretch(text.rectTransform);
     }
 
     TextMeshProUGUI MakeText(Transform parent, string objName, string text, float size, Color color,

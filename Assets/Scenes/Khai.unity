@@ -432,6 +432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoalZone
   gameManager: {fileID: 887474782}
+  snapPoint1: {fileID: 0}
 --- !u!65 &279418778
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -995,10 +996,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   targetScore: 3
   startingAttempts: 3
-  deliveriesText: {fileID: 1241922873}
-  attemptsText: {fileID: 962569553}
-  statusText: {fileID: 1740848091}
+  timeLimit: 60
   isPlaying: 1
+  isPaused: 0
 --- !u!4 &887474783
 Transform:
   m_ObjectHideFlags: 0

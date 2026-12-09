@@ -21,6 +21,9 @@ public class PlaneHazard : MonoBehaviour
     {
         Debug.Log("PlaneHazard trigger touched by: " + other.name + " (tag: " + other.tag + ")");
 
+        // Carried food is parented under the player, so it would look like the player. Ignore it.
+        if (other.GetComponentInParent<DeliveryObject>() != null) return;
+
         // Finds the player even if the collider is on a child object with the wrong tag
         if (other.GetComponentInParent<PlayerController>() == null) return;
 
@@ -33,6 +36,7 @@ public class PlaneHazard : MonoBehaviour
     {
         Debug.Log("PlaneHazard solid-collided with: " + collision.gameObject.name);
 
+        if (collision.collider.GetComponentInParent<DeliveryObject>() != null) return;
         if (collision.collider.GetComponentInParent<PlayerController>() == null) return;
 
         Debug.Log("Stepped on a hazard! (solid collision)");

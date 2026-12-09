@@ -9,7 +9,7 @@ public class HazardZone : MonoBehaviour
         if (!other.CompareTag("DeliveryObject")) return;
 
         DeliveryObject delivery = other.GetComponentInParent<DeliveryObject>();
-        if (delivery == null) return;
+        if (delivery == null || delivery.IsDelivered) return;   // already safely delivered
 
         Debug.Log("Delivery Failed!");
         gameManager.LoseAttempt();
