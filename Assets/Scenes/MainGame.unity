@@ -495,24 +495,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7102948365581745950, guid: 3288eb1478add134280635578b93a1c4, type: 3}
   m_PrefabInstance: {fileID: 59869903}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &66780366 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1571795337385818877, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
-  m_PrefabInstance: {fileID: 2042966260}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &66780368
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 66780366}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e119709e19bc2d74bbb928fcbcc6452b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TableSnapPoint
-  accepts: 0
 --- !u!1001 &73586083
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3549,9 +3531,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6065881012228860883, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
       insertIndex: -1
       addedObject: {fileID: 476896487}
-    - targetCorrespondingSourceObject: {fileID: 1571795337385818877, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2009960836}
   m_SourcePrefab: {fileID: 100100000, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
 --- !u!4 &476896481 stripped
 Transform:
@@ -8290,7 +8269,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1571795337385818877, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8232057515239022257, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
@@ -10931,6 +10911,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1910662617165902580, guid: 24bc8a0ec91d4874dbf842a1d37f261d, type: 3}
   m_PrefabInstance: {fileID: 1384718557}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1386087884
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1386087885}
+  - component: {fileID: 1386087886}
+  m_Layer: 0
+  m_Name: SnapPoint_Milk
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1386087885
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386087884}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.265, y: 0.883, z: -0.061}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2042966261}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1386087886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386087884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e119709e19bc2d74bbb928fcbcc6452b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TableSnapPoint
+  accepts: 3
 --- !u!1 &1387625007
 GameObject:
   m_ObjectHideFlags: 0
@@ -16219,24 +16244,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7129330934398201719, guid: 87901599d395d5a4781d3cfb18d1daf5, type: 3}
   m_PrefabInstance: {fileID: 2009019866}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &2009960834 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1571795337385818877, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
-  m_PrefabInstance: {fileID: 476896480}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2009960836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2009960834}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e119709e19bc2d74bbb928fcbcc6452b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TableSnapPoint
-  accepts: 3
 --- !u!1001 &2010372108
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16653,6 +16660,9 @@ PrefabInstance:
       addedObject: {fileID: 2101832103}
     - targetCorrespondingSourceObject: {fileID: 5527757311115653561, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1386087885}
+    - targetCorrespondingSourceObject: {fileID: 5527757311115653561, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1734834017}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8232057515239022257, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
@@ -16664,9 +16674,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6065881012228860883, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2042966267}
-    - targetCorrespondingSourceObject: {fileID: 1571795337385818877, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 66780368}
   m_SourcePrefab: {fileID: 100100000, guid: 496fd76ed97ccc447953d862ee1ddf29, type: 3}
 --- !u!4 &2042966261 stripped
 Transform:
@@ -17914,19 +17921,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.54
+      value: 3.4802716
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.969
+      value: 1.555
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.931
+      value: -4.8796883
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.73987526
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalRotation.x
@@ -17934,7 +17941,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.6727441
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalRotation.z
@@ -17946,7 +17953,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 84.558
       objectReference: {fileID: 0}
     - target: {fileID: 4841431405842290630, guid: f11c692c9a6d2f1479d379eafc2a7dcd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
