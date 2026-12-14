@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -27,6 +28,12 @@ public class GameManager : MonoBehaviour
     private GameObject pauseMenu;
     private float timeLeft;
 
+    // Screen flash
+    public float flashDuration = 0.5f;   // how long the fade takes, in seconds
+    public float flashStrength = 0.45f;  // starting opacity, 0 to 1
+    private Image flashImage;
+    private Coroutine flashRoutine;
+
     // The order menu shown top left. Each one is checked off when delivered to the right spot.
     private readonly FoodType[] orders = { FoodType.Burger, FoodType.Donut, FoodType.Milk };
     private string[] orderLabels;
@@ -49,6 +56,7 @@ public class GameManager : MonoBehaviour
         BuildCanvas();
         BuildHUD();
         BuildPauseMenu();
+        BuildFlash();
         UpdateUI();
     }
 
@@ -98,6 +106,8 @@ public class GameManager : MonoBehaviour
         {
             WinGame();
         }
+
+        Flash(Color.green);   // after WinGame, so it shows over the win screen too
     }
 
     // Called when food is placed in the right spot
@@ -148,6 +158,8 @@ public class GameManager : MonoBehaviour
         {
             LoseGame();
         }
+
+        Flash(Color.red);
     }
 
     void UpdateUI()
@@ -175,6 +187,28 @@ public class GameManager : MonoBehaviour
         Cursor.visible = true;
 
         BuildEndScreen(title, titleColor);
+    }
+
+    // ---------- Screen flash ----------
+
+    void Flash(Color color)
+    {
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(FadeFlash(color));
+    }
+
+    IEnumerator FadeFlash(Color color)
+    {
+        flashImage.transform.SetAsLastSibling();   // draw on top of everything else
+
+        for (float t = 0f; t < flashDuration; t += Time.unscaledDeltaTime)
+        {
+            color.a = Mathf.Lerp(flashStrength, 0f, t / flashDuration);
+            flashImage.color = color;
+            yield return null;
+        }
+
+        flashImage.color = Color.clear;
     }
 
     // ---------- Pause ----------
@@ -263,6 +297,17 @@ public class GameManager : MonoBehaviour
             new Color(1f, 0.45f, 0.4f),
             topLeft, topLeft, new Vector2(40, -205 - orders.Length * 45 - 10), new Vector2(900, 45),
             FontStyles.Normal, TextAlignmentOptions.TopLeft, true);
+    }
+
+    void BuildFlash()
+    {
+        GameObject obj = new GameObject("Flash", typeof(RectTransform), typeof(Image));
+        obj.transform.SetParent(canvas.transform, false);
+        Stretch(obj.GetComponent<RectTransform>());
+
+        flashImage = obj.GetComponent<Image>();
+        flashImage.color = Color.clear;
+        flashImage.raycastTarget = false;   // never blocks the buttons
     }
 
     void BuildPauseMenu()
